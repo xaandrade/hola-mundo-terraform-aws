@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hola Mundo Frontend</title>
+</head>
+<body>
+  <h1>Mensaje del Servidor:</h1>
+  <p id="mensaje">Cargando...</p>
+
+  <script>
+
+    
+ 
+// Debe ser este: nombre del servicio + puerto
+const BACKEND_URL = "http://localhost:3000/api/saludo";
+
+
+    fetch(BACKEND_URL)
+      .then(response => response.json())
+      .then(data => {
+        document.getElementById('mensaje').innerText = data.mensaje;
+      })
+      .catch(error => {
+        console.error('Error al conectar con el backend:', error);
+        document.getElementById('mensaje').innerText = 'Error: No se pudo conectar al Backend. Revisa la URL.';
+      });
+  </script>
+</body>
+</html>
